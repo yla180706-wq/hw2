@@ -1,0 +1,815 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🔥 FOMO & Social Media | интерактивные задания</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9eef7 0%, #f0d7e8 100%);
+            font-family: 'Segoe UI', 'Nunito', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 32px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hw-container {
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 64px;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1f1c2e, #2a1e38);
+            padding: 32px 28px 28px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff, #f6c4e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            opacity: 0.85;
+            font-size: 1rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .badge {
+            background: #e94560;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .tasks-panel {
+            padding: 32px 30px 40px;
+            background: #fffcf5;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 28px 0 16px 0;
+            background: linear-gradient(120deg, #e94560, #b32e62);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-left: 6px solid #e94560;
+            padding-left: 16px;
+        }
+
+        .section-sub {
+            color: #4a4a6a;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            padding-left: 22px;
+        }
+
+        .task-card {
+            background: #ffffff;
+            border-radius: 38px;
+            margin-bottom: 28px;
+            padding: 22px 26px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #fad7e6;
+            transition: all 0.2s;
+        }
+
+        .task-card:hover {
+            border-color: #e94560;
+            box-shadow: 0 14px 24px -8px rgba(233, 69, 96, 0.2);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .task-num {
+            background: #1e1e2f;
+            color: white;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .task-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a192b;
+        }
+
+        .question-text {
+            background: #fef3f7;
+            padding: 14px 18px;
+            border-radius: 28px;
+            margin: 12px 0 16px 0;
+            color: #2d1b36;
+            font-weight: 500;
+            border-left: 4px solid #e94560;
+        }
+
+        /* ПОЛЯ ВВОДА -- АБСОЛЮТНО БЕЛЫЕ, БЕЗ ПЛАСЕЙХОЛДЕРОВ */
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #f0cfe0;
+            border-radius: 60px;
+            font-family: 'Segoe UI', monospace;
+            transition: 0.2s;
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #1a192b;
+            box-shadow: none !important;
+            outline: none;
+        }
+
+        /* Убираем автозаполнение и плавающие серые надписи */
+        input::placeholder {
+            color: transparent !important;
+            opacity: 0 !important;
+        }
+
+        input:focus {
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.15);
+            background: #ffffff;
+        }
+
+        .check-btn {
+            background: #1e1e2f;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .check-btn:hover {
+            background: #e94560;
+            transform: scale(0.96);
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 12px 18px;
+            border-radius: 32px;
+            font-size: 0.9rem;
+            background: #faf7fc;
+        }
+
+        .feedback.correct {
+            background: #d6f5e2;
+            color: #166534;
+            border-left: 5px solid #2b9348;
+        }
+
+        .feedback.wrong {
+            background: #ffe2e2;
+            color: #9b1c2c;
+            border-left: 5px solid #e94560;
+        }
+
+        .footer {
+            background: #f7eef3;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.75rem;
+            color: #6b4a5a;
+            border-top: 1px solid #f3d8e6;
+        }
+
+        @media (max-width: 580px) {
+            .tasks-panel { padding: 20px 18px; }
+            .task-card { padding: 16px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="hw-container">
+    <div class="hero">
+        <h1>📱 FOMO + соцсети</h1>
+        <p>лексика, сленг и времена · интерактивные задания</p>
+        <div class="badge-row">
+            <span class="badge">🔥 TikTok vibes</span>
+            <span class="badge">😰 FOMO</span>
+            <span class="badge">🎭 It's giving...</span>
+            <span class="badge">⏳ Present Continuous</span>
+        </div>
+    </div>
+
+    <div class="tasks-panel">
+        <!-- БЛОК 1: ЛЕКСИКА (6 заданий) -->
+        <div class="section-title">📖 Лексика & сленг</div>
+        <div class="section-sub">вставь нужную фразу / слово</div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">1</span><span class="task-title">выбери слово</span></div>
+            <div class="question-text">«When my friends post stories from a cool party and I'm at home, I get serious __________.»</div>
+            <input type="text" id="lex1">
+            <button class="check-btn" onclick="checkLex(1, 'fomo')">Проверить →</button>
+            <div id="lexFb1" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">2</span><span class="task-title">сленг</span></div>
+            <div class="question-text">«She posted a selfie with a filter that made her look like an alien. __________! That's so funny.»</div>
+            <input type="text" id="lex2">
+            <button class="check-btn" onclick="checkLex(2, 'i can\'t even')">Проверить →</button>
+            <div id="lexFb2" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">3</span><span class="task-title">фраза успокоения</span></div>
+            <div class="question-text">«She's upset because her photo got only 12 likes. Chill, __________. It's not a big deal.»</div>
+            <input type="text" id="lex3">
+            <button class="check-btn" onclick="checkLex(3, 'it\'s not that deep')">Проверить →</button>
+            <div id="lexFb3" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">4</span><span class="task-title">чувство исключённости</span></div>
+            <div class="question-text">«When everyone is tagging each other in comments, I usually __________.»</div>
+            <input type="text" id="lex4">
+            <button class="check-btn" onclick="checkLex(4, 'feel left out')">Проверить →</button>
+            <div id="lexFb4" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">5</span><span class="task-title">совет про хейтеров</span></div>
+            <div class="question-text">«Someone left a mean comment on your post. Just __________ – don't react to them.»</div>
+            <input type="text" id="lex5">
+            <button class="check-btn" onclick="checkLex(5, 'don\'t feed the trolls')">Проверить →</button>
+            <div id="lexFb5" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">6</span><span class="task-title">сравнение с другими</span></div>
+            <div class="question-text">«I stopped comparing myself to influencers and now I'm __________. I just focus on myself.»</div>
+            <input type="text" id="lex6">
+            <button class="check-btn" onclick="checkLex(6, 'in my own lane')">Проверить →</button>
+            <div id="lexFb6" class="feedback"></div>
+        </div>
+
+        <!-- БЛОК 2: ВРЕМЕНА (Present Simple / Present Continuous) 4 задания -->
+        <div class="section-title">⏳ Времена: Present Simple vs Present Continuous</div>
+        <div class="section-sub">вставь глагол в правильной форме (Present Simple / Continuous). Следи за маркерами now, usually, right now, every day.</div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">7</span><span class="task-title">привычка vs сейчас</span></div>
+            <div class="question-text">«I usually __________ (scroll) through Instagram for 20 minutes, but right now I __________ (do) my homework.»</div>
+            <input type="text" id="gram1">
+            <button class="check-btn" onclick="checkGram1()">Проверить →</button>
+            <div id="gramFb1" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">8</span><span class="task-title">постоянное vs временное</span></div>
+            <div class="question-text">«She __________ (post) every day on TikTok, but this week she __________ (take) a break from social media.»</div>
+            <input type="text" id="gram2">
+            <button class="check-btn" onclick="checkGram2()">Проверить →</button>
+            <div id="gramFb2" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">9</span><span class="task-title">раздражающая привычка (always)</span></div>
+            <div class="question-text">«Ugh, my brother __________ (always / interrupt) me when I'm watching reels. It's so annoying!»</div>
+            <input type="text" id="gram3">
+            <button class="check-btn" onclick="checkGram3()">Проверить →</button>
+            <div id="gramFb3" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">10</span><span class="task-title">stative verb + Continuous?</span></div>
+            <div class="question-text">«I __________ (not / understand) why people compare themselves to others. It's not that deep!»</div>
+            <input type="text" id="gram4">
+            <button class="check-btn" onclick="checkGram4()">Проверить →</button>
+            <div id="gramFb4" class="feedback"></div>
+        </div>
+    </div>
+    <div class="footer">
+        💡 Проверяй ответы -- зелёный ✅ / красный ❌ с подсказкой. <br> 
+        📱 После выполнения отправь скриншот или результат Юле в Telegram.
+    </div>
+</div>
+
+<script>
+    // проверка лексики
+    function checkLex(num, correctAnswer) {
+        const input = document.getElementById(`lex${num}`);
+        const user = input.value.trim().toLowerCase();
+        const correct = correctAnswer.toLowerCase();
+        const fbDiv = document.getElementById(`lexFb${num}`);
+        if (user === correct) {
+            fbDiv.innerHTML = '✅ Отлично! Ты правильно использовал(а) эту фразу.';
+            fbDiv.className = 'feedback correct';
+        } else {
+            fbDiv.innerHTML = `❌ Неверно. Правильный вариант: <strong>${correctAnswer}</strong>. Попробуй ещё раз.`;
+            fbDiv.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram1() {
+        const val = document.getElementById('gram1').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb1');
+        if (val === 'scroll / am doing' || val === 'scroll/am doing') {
+            fb.innerHTML = '✅ Верно! I usually scroll (привычка), right now I am doing (сейчас).';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Правильно: <strong>scroll / am doing</strong> (обычно Present Simple, сейчас -- Continuous).';
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram2() {
+        const val = document.getElementById('gram2').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb2');
+        if (val === 'posts / is taking' || val === 'posts/is taking') {
+            fb.innerHTML = '✅ Отлично! every day → Present Simple, this week → Present Continuous.';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Нужно: <strong>posts / is taking</strong> (повторяющееся действие vs временный перерыв).';
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram3() {
+        const val = document.getElementById('gram3').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb3');
+        if (val === 'is always interrupting' || val === 'always interrupting') {
+            fb.innerHTML = '✅ Супер! "always + Continuous" выражает раздражение или частую повторяющуюся привычку.';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Здесь нужно: <strong>is always interrupting</strong> (Present Continuous + always).';
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram4() {<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🔥 FOMO & Social Media | интерактивные задания</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9eef7 0%, #f0d7e8 100%);
+            font-family: 'Segoe UI', 'Nunito', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 32px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hw-container {
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 64px;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1f1c2e, #2a1e38);
+            padding: 32px 28px 28px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff, #f6c4e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            opacity: 0.85;
+            font-size: 1rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .badge {
+            background: #e94560;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .tasks-panel {
+            padding: 32px 30px 40px;
+            background: #fffcf5;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 28px 0 16px 0;
+            background: linear-gradient(120deg, #e94560, #b32e62);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-left: 6px solid #e94560;
+            padding-left: 16px;
+        }
+
+        .section-sub {
+            color: #4a4a6a;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            padding-left: 22px;
+        }
+
+        .task-card {
+            background: #ffffff;
+            border-radius: 38px;
+            margin-bottom: 28px;
+            padding: 22px 26px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #fad7e6;
+            transition: all 0.2s;
+        }
+
+        .task-card:hover {
+            border-color: #e94560;
+            box-shadow: 0 14px 24px -8px rgba(233, 69, 96, 0.2);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .task-num {
+            background: #1e1e2f;
+            color: white;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .task-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a192b;
+        }
+
+        .question-text {
+            background: #fef3f7;
+            padding: 14px 18px;
+            border-radius: 28px;
+            margin: 12px 0 16px 0;
+            color: #2d1b36;
+            font-weight: 500;
+            border-left: 4px solid #e94560;
+        }
+
+        /* ПОЛЯ ВВОДА -- АБСОЛЮТНО БЕЛЫЕ, БЕЗ ПЛАСЕЙХОЛДЕРОВ */
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #f0cfe0;
+            border-radius: 60px;
+            font-family: 'Segoe UI', monospace;
+            transition: 0.2s;
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #1a192b;
+            box-shadow: none !important;
+            outline: none;
+        }
+
+        /* Убираем автозаполнение и плавающие серые надписи */
+        input::placeholder {
+            color: transparent !important;
+            opacity: 0 !important;
+        }
+
+        input:focus {
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.15);
+            background: #ffffff;
+        }
+
+        .check-btn {
+            background: #1e1e2f;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .check-btn:hover {
+            background: #e94560;
+            transform: scale(0.96);
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 12px 18px;
+            border-radius: 32px;
+            font-size: 0.9rem;
+            background: #faf7fc;
+        }
+
+        .feedback.correct {
+            background: #d6f5e2;
+            color: #166534;
+            border-left: 5px solid #2b9348;
+        }
+
+        .feedback.wrong {
+            background: #ffe2e2;
+            color: #9b1c2c;
+            border-left: 5px solid #e94560;
+        }
+
+        .footer {
+            background: #f7eef3;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.75rem;
+            color: #6b4a5a;
+            border-top: 1px solid #f3d8e6;
+        }
+
+        @media (max-width: 580px) {
+            .tasks-panel { padding: 20px 18px; }
+            .task-card { padding: 16px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="hw-container">
+    <div class="hero">
+        <h1>📱 FOMO + соцсети</h1>
+        <p>лексика, сленг и времена · интерактивные задания</p>
+        <div class="badge-row">
+            <span class="badge">🔥 TikTok vibes</span>
+            <span class="badge">😰 FOMO</span>
+            <span class="badge">🎭 It's giving...</span>
+            <span class="badge">⏳ Present Continuous</span>
+        </div>
+    </div>
+
+    <div class="tasks-panel">
+        <!-- БЛОК 1: ЛЕКСИКА (6 заданий) -->
+        <div class="section-title">📖 Лексика & сленг</div>
+        <div class="section-sub">вставь нужную фразу / слово</div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">1</span><span class="task-title">выбери слово</span></div>
+            <div class="question-text">«When my friends post stories from a cool party and I'm at home, I get serious __________.»</div>
+            <input type="text" id="lex1">
+            <button class="check-btn" onclick="checkLex(1, 'fomo')">Проверить →</button>
+            <div id="lexFb1" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">2</span><span class="task-title">сленг</span></div>
+            <div class="question-text">«She posted a selfie with a filter that made her look like an alien. __________! That's so funny.»</div>
+            <input type="text" id="lex2">
+            <button class="check-btn" onclick="checkLex(2, 'i can\'t even')">Проверить →</button>
+            <div id="lexFb2" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">3</span><span class="task-title">фраза успокоения</span></div>
+            <div class="question-text">«She's upset because her photo got only 12 likes. Chill, __________. It's not a big deal.»</div>
+            <input type="text" id="lex3">
+            <button class="check-btn" onclick="checkLex(3, 'it\'s not that deep')">Проверить →</button>
+            <div id="lexFb3" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">4</span><span class="task-title">чувство исключённости</span></div>
+            <div class="question-text">«When everyone is tagging each other in comments, I usually __________.»</div>
+            <input type="text" id="lex4">
+            <button class="check-btn" onclick="checkLex(4, 'feel left out')">Проверить →</button>
+            <div id="lexFb4" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">5</span><span class="task-title">совет про хейтеров</span></div>
+            <div class="question-text">«Someone left a mean comment on your post. Just __________ – don't react to them.»</div>
+            <input type="text" id="lex5">
+            <button class="check-btn" onclick="checkLex(5, 'don\'t feed the trolls')">Проверить →</button>
+            <div id="lexFb5" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">6</span><span class="task-title">сравнение с другими</span></div>
+            <div class="question-text">«I stopped comparing myself to influencers and now I'm __________. I just focus on myself.»</div>
+            <input type="text" id="lex6">
+            <button class="check-btn" onclick="checkLex(6, 'in my own lane')">Проверить →</button>
+            <div id="lexFb6" class="feedback"></div>
+        </div>
+
+        <!-- БЛОК 2: ВРЕМЕНА (Present Simple / Present Continuous) 4 задания -->
+        <div class="section-title">⏳ Времена: Present Simple vs Present Continuous</div>
+        <div class="section-sub">вставь глагол в правильной форме (Present Simple / Continuous). Следи за маркерами now, usually, right now, every day.</div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">7</span><span class="task-title">привычка vs сейчас</span></div>
+            <div class="question-text">«I usually __________ (scroll) through Instagram for 20 minutes, but right now I __________ (do) my homework.»</div>
+            <input type="text" id="gram1">
+            <button class="check-btn" onclick="checkGram1()">Проверить →</button>
+            <div id="gramFb1" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">8</span><span class="task-title">постоянное vs временное</span></div>
+            <div class="question-text">«She __________ (post) every day on TikTok, but this week she __________ (take) a break from social media.»</div>
+            <input type="text" id="gram2">
+            <button class="check-btn" onclick="checkGram2()">Проверить →</button>
+            <div id="gramFb2" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">9</span><span class="task-title">раздражающая привычка (always)</span></div>
+            <div class="question-text">«Ugh, my brother __________ (always / interrupt) me when I'm watching reels. It's so annoying!»</div>
+            <input type="text" id="gram3">
+            <button class="check-btn" onclick="checkGram3()">Проверить →</button>
+            <div id="gramFb3" class="feedback"></div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header"><span class="task-num">10</span><span class="task-title">stative verb + Continuous?</span></div>
+            <div class="question-text">«I __________ (not / understand) why people compare themselves to others. It's not that deep!»</div>
+            <input type="text" id="gram4">
+            <button class="check-btn" onclick="checkGram4()">Проверить →</button>
+            <div id="gramFb4" class="feedback"></div>
+        </div>
+    </div>
+    <div class="footer">
+        💡 Проверяй ответы -- зелёный ✅ / красный ❌ с подсказкой. <br> 
+        📱 После выполнения отправь скриншот или результат Юле в Telegram.
+    </div>
+</div>
+
+<script>
+    // проверка лексики
+    function checkLex(num, correctAnswer) {
+        const input = document.getElementById(`lex${num}`);
+        const user = input.value.trim().toLowerCase();
+        const correct = correctAnswer.toLowerCase();
+        const fbDiv = document.getElementById(`lexFb${num}`);
+        if (user === correct) {
+            fbDiv.innerHTML = '✅ Отлично! Ты правильно использовал(а) эту фразу.';
+            fbDiv.className = 'feedback correct';
+        } else {
+            fbDiv.innerHTML = `❌ Неверно. Правильный вариант: <strong>${correctAnswer}</strong>. Попробуй ещё раз.`;
+            fbDiv.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram1() {
+        const val = document.getElementById('gram1').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb1');
+        if (val === 'scroll / am doing' || val === 'scroll/am doing') {
+            fb.innerHTML = '✅ Верно! I usually scroll (привычка), right now I am doing (сейчас).';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Правильно: <strong>scroll / am doing</strong> (обычно Present Simple, сейчас -- Continuous).';
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram2() {
+        const val = document.getElementById('gram2').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb2');
+        if (val === 'posts / is taking' || val === 'posts/is taking') {
+            fb.innerHTML = '✅ Отлично! every day → Present Simple, this week → Present Continuous.';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Нужно: <strong>posts / is taking</strong> (повторяющееся действие vs временный перерыв).';
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram3() {
+        const val = document.getElementById('gram3').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb3');
+        if (val === 'is always interrupting' || val === 'always interrupting') {
+            fb.innerHTML = '✅ Супер! "always + Continuous" выражает раздражение или частую повторяющуюся привычку.';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Здесь нужно: <strong>is always interrupting</strong> (Present Continuous + always).';
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    function checkGram4() {
+        const val = document.getElementById('gram4').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb4');
+        if (val === 'don\'t understand' || val === 'do not understand') {
+            fb.innerHTML = '✅ Верно! Understand -- stative verb, нужен Present Simple.';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Ошибка. Understand не используется в Continuous: <strong>don't understand</strong>.';
+            fb.className = 'feedback wrong';
+        }
+    }
+</script>
+</body>
+</html>
+        const val = document.getElementById('gram4').value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById('gramFb4');
+        if (val === 'don\'t understand' || val === 'do not understand') {
+            fb.innerHTML = '✅ Верно! Understand -- stative verb, нужен Present Simple.';
+            fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = '❌ Ошибка. Understand не используется в Continuous: <strong>don't understand</strong>.';
+            fb.className = 'feedback wrong';
+        }
+    }
+</script>
+</body>
+</html>
